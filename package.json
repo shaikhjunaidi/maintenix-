@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Maintenix: A Web-Based Facility, Asset and Maintenance Management System",
   "main": "backend/server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "start": "node backend/server.js",
     "dev": "nodemon backend/server.js",
