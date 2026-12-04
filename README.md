@@ -2,7 +2,9 @@
 
 ## Maintenix: A Web-Based Facility, Asset and Maintenance Management System
 
-**Tagline:** *Smart Infrastructure. Simplified Maintenance.*
+**Tagline:** *Smart Infrastructure. Simplified Maintenance.*  
+**Live Deployment:** https://maintenix-g12f.onrender.com  
+**Repository:** https://github.com/shaikhjunaidi/maintenix-
 
 ---
 
