@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maintenance Requests — Maintenix</title>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Maintenance Requests</h1>
+            <p class="page-subtitle">Review incoming complaints, approve/reject requests, assign staff, and verify completion.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="toolbar">
+              <div class="toolbar-search">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="filter-search" placeholder="Search request #, title, facility, requester..." />
+              </div>
+              <select id="filter-status">
+                <option value="">All Statuses</option>
+                <option value="Submitted">Submitted</option>
+                <option value="Approved">Approved</option>
+                <option value="Assigned">Assigned</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Closed">Closed</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Reopened">Reopened</option>
+              </select>
+              <select id="filter-category"><option value="">All Categories</option></select>
+              <select id="filter-priority">
+                <option value="">All Priorities</option>
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+              <input type="date" id="filter-start-date" title="From date" />
+              <input type="date" id="filter-end-date" title="To date" />
+            </div>
+            <div class="table-wrap" id="admin-requests-table"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Quick Assign Modal -->
+  <div class="modal-backdrop" id="quick-assign-modal">
+    <div class="modal-dialog" style="max-width:480px;">
+      <div class="modal-header">
+        <h3>Assign Maintenance Task</h3>
+        <button type="button" class="btn-ghost btn-sm" data-close-assign>&times;</button>
+      </div>
+      <form id="quick-assign-form">
+        <div class="modal-body">
+          <input type="hidden" id="qa-request-id" />
+          <p id="qa-request-label" style="font-weight:600;margin-bottom:12px;"></p>
+          <div class="form-grid" style="grid-template-columns:1fr;">
+            <div class="form-group">
+              <label for="qa-staff">Maintenance Staff <span class="required-mark">*</span></label>
+              <select id="qa-staff" required></select>
+            </div>
+            <div class="form-group">
+              <label for="qa-deadline">Deadline</label>
+              <input type="datetime-local" id="qa-deadline" />
+            </div>
+            <div class="form-group">
+              <label for="qa-instructions">Instructions</label>
+              <textarea id="qa-instructions" placeholder="Special tools, safety precautions, or access instructions..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-assign>Cancel</button>
+          <button type="submit" class="btn btn-primary">Assign Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/shared/requestModal.js"></script>
+  <script src="/assets/js/admin/requests.js"></script>
+</body>
+</html>

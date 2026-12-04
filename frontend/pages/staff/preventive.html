@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preventive Maintenance — Maintenix</title>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Preventive Maintenance Schedules</h1>
+            <p class="page-subtitle">Record completion of scheduled recurring inspections and servicing.</p>
+          </div>
+          <div class="page-actions">
+            <select id="pm-filter" style="width:auto;">
+              <option value="">All Schedules</option>
+              <option value="overdue">Overdue</option>
+              <option value="upcoming">Upcoming (14 days)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="table-wrap" id="staff-pm-table"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="pm-complete-modal">
+    <div class="modal-dialog" style="max-width:480px;">
+      <div class="modal-header">
+        <h3>Record Preventive Completion</h3>
+        <button type="button" class="btn-ghost btn-sm" data-close-pm>&times;</button>
+      </div>
+      <form id="pm-complete-form">
+        <div class="modal-body">
+          <input type="hidden" id="pm-complete-id" />
+          <p id="pm-complete-title" style="font-weight:600;margin-bottom:12px;"></p>
+          <div class="form-group">
+            <label for="pm-complete-notes">Inspection &amp; Service Notes</label>
+            <textarea id="pm-complete-notes" placeholder="Document checklist readings, parts cleaned, or observations..." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-pm>Cancel</button>
+          <button type="submit" class="btn btn-success">Complete Cycle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/staff/preventive.js"></script>
+</body>
+</html>

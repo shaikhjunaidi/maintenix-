@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facilities — Maintenix</title>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Facility Management</h1>
+            <p class="page-subtitle">Manage classrooms, labs, offices, libraries, and utility spaces.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" id="add-facility-btn" class="btn btn-primary">
+              <i data-lucide="plus"></i> Add Facility
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="toolbar">
+              <div class="toolbar-search">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="filter-search" placeholder="Search code, name, building, room..." />
+              </div>
+              <select id="filter-status">
+                <option value="">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Under Maintenance">Under Maintenance</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+            <div class="table-wrap" id="facilities-table"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create/Edit Facility Modal -->
+  <div class="modal-backdrop" id="facility-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="fac-modal-title">Add Facility</h3>
+        <button type="button" class="btn-ghost btn-sm" data-close-fac>&times;</button>
+      </div>
+      <form id="facility-form">
+        <div class="modal-body">
+          <input type="hidden" id="fac-id" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fac-code">Facility Code</label>
+              <input type="text" id="fac-code" placeholder="Auto-generated if blank" />
+            </div>
+            <div class="form-group">
+              <label for="fac-status">Status</label>
+              <select id="fac-status">
+                <option value="Active">Active</option>
+                <option value="Under Maintenance">Under Maintenance</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="fac-name">Facility Name <span class="required-mark">*</span></label>
+              <input type="text" id="fac-name" required />
+            </div>
+            <div class="form-group">
+              <label for="fac-type">Facility Type <span class="required-mark">*</span></label>
+              <select id="fac-type" required>
+                <option value="Classroom">Classroom</option>
+                <option value="Computer Laboratory">Computer Laboratory</option>
+                <option value="Library">Library</option>
+                <option value="Meeting Room">Meeting Room</option>
+                <option value="Office">Office</option>
+                <option value="Conference Room">Conference Room</option>
+                <option value="Parking Area">Parking Area</option>
+                <option value="Corridor">Corridor</option>
+                <option value="Washroom">Washroom</option>
+                <option value="Utility Room">Utility Room</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fac-building">Building <span class="required-mark">*</span></label>
+              <input type="text" id="fac-building" required />
+            </div>
+            <div class="form-group">
+              <label for="fac-floor">Floor <span class="required-mark">*</span></label>
+              <input type="text" id="fac-floor" required placeholder="e.g. 1st Floor" />
+            </div>
+            <div class="form-group">
+              <label for="fac-room">Room Number</label>
+              <input type="text" id="fac-room" />
+            </div>
+            <div class="form-group">
+              <label for="fac-capacity">Capacity</label>
+              <input type="number" id="fac-capacity" min="0" />
+            </div>
+            <div class="form-group full">
+              <label for="fac-description">Description</label>
+              <textarea id="fac-description"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-fac>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Facility</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Facility Detail Modal -->
+  <div class="modal-backdrop" id="facility-detail-modal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 id="fac-detail-title">Facility Details</h3>
+        <button type="button" class="btn-ghost btn-sm" data-close-fac-detail>&times;</button>
+      </div>
+      <div class="modal-body" id="fac-detail-body"></div>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/admin/facilities.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Dashboard — Maintenix</title>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">My Maintenance Overview</h1>
+            <p class="page-subtitle">Track your submitted facility &amp; equipment complaints in real time.</p>
+          </div>
+          <div class="page-actions">
+            <a href="/pages/employee/submit-request.html" class="btn btn-primary">
+              <i data-lucide="plus"></i> Submit New Request
+            </a>
+          </div>
+        </div>
+
+        <section class="stats-grid" id="emp-stats-grid"></section>
+
+        <div class="grid-2-1">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Maintenance Requests</h2>
+                <p class="card-subtitle">Your latest complaints and assigned technicians</p>
+              </div>
+              <a href="/pages/employee/requests.html" class="btn btn-secondary btn-sm">View All</a>
+            </div>
+            <div class="table-wrap" id="emp-recent-requests"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Status Updates</h2>
+                <p class="card-subtitle">Live progress across your requests</p>
+              </div>
+            </div>
+            <div class="card-body" id="emp-recent-updates"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/shared/requestModal.js"></script>
+  <script src="/assets/js/employee/dashboard.js"></script>
+</body>
+</html>

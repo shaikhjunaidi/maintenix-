@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preventive Maintenance — Maintenix</title>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Preventive Maintenance Scheduling</h1>
+            <p class="page-subtitle">Automate recurring inspections, track overdue servicing, and log completions.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" id="add-pm-btn" class="btn btn-primary">
+              <i data-lucide="calendar-plus"></i> New Schedule
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="toolbar">
+              <div class="toolbar-search">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="filter-search" placeholder="Search code, title, type..." />
+              </div>
+              <select id="filter-due">
+                <option value="">All Due Windows</option>
+                <option value="overdue">Overdue Only</option>
+                <option value="upcoming">Upcoming (14 days)</option>
+              </select>
+              <select id="filter-status">
+                <option value="">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Paused">Paused</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <div class="table-wrap" id="pm-table"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create/Edit Schedule Modal -->
+  <div class="modal-backdrop" id="pm-modal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 id="pm-modal-title">New Preventive Schedule</h3>
+        <button type="button" class="btn-ghost btn-sm" data-close-pm>&times;</button>
+      </div>
+      <form id="pm-form">
+        <div class="modal-body">
+          <input type="hidden" id="pm-id" />
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="pm-title">Schedule Title <span class="required-mark">*</span></label>
+              <input type="text" id="pm-title" required />
+            </div>
+            <div class="form-group">
+              <label for="pm-type">Maintenance Type <span class="required-mark">*</span></label>
+              <input type="text" id="pm-type" required placeholder="e.g., HVAC Servicing, Electrical Audit" />
+            </div>
+            <div class="form-group">
+              <label for="pm-frequency">Recurring Frequency <span class="required-mark">*</span></label>
+              <select id="pm-frequency" required>
+                <option value="Weekly">Weekly</option>
+                <option value="Monthly" selected>Monthly</option>
+                <option value="Quarterly">Quarterly</option>
+                <option value="Half-yearly">Half-yearly</option>
+                <option value="Yearly">Yearly</option>
+                <option value="Custom">Custom</option>
+              </select>
+            </div>
+            <div class="form-group" id="pm-custom-days-wrap" style="display:none;">
+              <label for="pm-custom-days">Custom Interval (Days)</label>
+              <input type="number" id="pm-custom-days" min="1" value="30" />
+            </div>
+            <div class="form-group">
+              <label for="pm-date">Start / Next Due Date <span class="required-mark">*</span></label>
+              <input type="date" id="pm-date" required />
+            </div>
+            <div class="form-group">
+              <label for="pm-facility">Facility</label>
+              <select id="pm-facility"><option value="">None</option></select>
+            </div>
+            <div class="form-group">
+              <label for="pm-asset">Asset</label>
+              <select id="pm-asset"><option value="">None</option></select>
+            </div>
+            <div class="form-group">
+              <label for="pm-staff">Responsible Staff</label>
+              <select id="pm-staff"><option value="">Unassigned</option></select>
+            </div>
+            <div class="form-group">
+              <label for="pm-status">Status</label>
+              <select id="pm-status">
+                <option value="Active">Active</option>
+                <option value="Paused">Paused</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="pm-instructions">Checklist &amp; Instructions</label>
+              <textarea id="pm-instructions"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-pm>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Schedule</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/admin/preventive.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notifications — Maintenix</title>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Notifications</h1>
+            <p class="page-subtitle">New complaints, task completions, and preventive schedule alerts.</p>
+          </div>
+          <div class="page-actions">
+            <select id="notif-filter" style="width:auto;">
+              <option value="all">All Notifications</option>
+              <option value="unread">Unread Only</option>
+            </select>
+            <button type="button" id="mark-all-read-btn" class="btn btn-secondary">Mark All Read</button>
+          </div>
+        </div>
+        <div class="card" id="notifications-list"></div>
+      </main>
+    </div>
+  </div>
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/shared/notifications.js"></script>
+  <script src="/assets/js/shared/notifPage.js"></script>
+</body>
+</html>

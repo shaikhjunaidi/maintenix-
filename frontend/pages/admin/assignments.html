@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Assignments — Maintenix</title>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Task Assignments</h1>
+            <p class="page-subtitle">Dispatch maintenance requests to active staff, set deadlines, and monitor assignments.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" id="open-assign-btn" class="btn btn-primary">
+              <i data-lucide="user-plus"></i> Assign Request
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="toolbar">
+              <select id="filter-staff"><option value="">All Staff</option></select>
+              <select id="filter-status">
+                <option value="">All Assignment Statuses</option>
+                <option value="Assigned">Assigned</option>
+                <option value="Accepted">Accepted</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+                <option value="Reassigned">Reassigned</option>
+              </select>
+              <select id="filter-history">
+                <option value="true">Current Assignments Only</option>
+                <option value="false">Include Reassignment History</option>
+              </select>
+            </div>
+            <div class="table-wrap" id="assignments-table"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Assign / Reassign Modal -->
+  <div class="modal-backdrop" id="assign-modal">
+    <div class="modal-dialog" style="max-width:520px;">
+      <div class="modal-header">
+        <h3 id="assign-modal-title">Assign Maintenance Request</h3>
+        <button type="button" class="btn-ghost btn-sm" data-close-assign>&times;</button>
+      </div>
+      <form id="assign-form">
+        <div class="modal-body">
+          <div class="form-grid" style="grid-template-columns:1fr;">
+            <div class="form-group">
+              <label for="asg-request">Maintenance Request <span class="required-mark">*</span></label>
+              <select id="asg-request" required></select>
+            </div>
+            <div class="form-group">
+              <label for="asg-staff">Maintenance Staff <span class="required-mark">*</span></label>
+              <select id="asg-staff" required></select>
+            </div>
+            <div class="form-group">
+              <label for="asg-deadline">Deadline</label>
+              <input type="datetime-local" id="asg-deadline" />
+            </div>
+            <div class="form-group">
+              <label for="asg-instructions">Instructions</label>
+              <textarea id="asg-instructions" placeholder="Guidance or repair notes for the technician..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-assign>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Assignment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/shared/requestModal.js"></script>
+  <script src="/assets/js/admin/assignments.js"></script>
+</body>
+</html>

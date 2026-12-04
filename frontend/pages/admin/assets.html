@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assets &amp; Equipment — Maintenix</title>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Asset &amp; Equipment Registry</h1>
+            <p class="page-subtitle">Track equipment location, warranty, condition, and repair history.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" id="add-asset-btn" class="btn btn-primary">
+              <i data-lucide="plus"></i> Register Asset
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="toolbar">
+              <div class="toolbar-search">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="filter-search" placeholder="Search asset code, name, serial..." />
+              </div>
+              <select id="filter-facility"><option value="">All Facilities</option></select>
+              <select id="filter-category"><option value="">All Categories</option></select>
+              <select id="filter-status">
+                <option value="">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Under Maintenance">Under Maintenance</option>
+                <option value="Inactive">Inactive</option>
+                <option value="Retired">Retired</option>
+              </select>
+            </div>
+            <div class="table-wrap" id="assets-table"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create/Edit Asset Modal -->
+  <div class="modal-backdrop" id="asset-modal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 id="asset-modal-title">Register Asset</h3>
+        <button type="button" class="btn-ghost btn-sm" data-close-asset>&times;</button>
+      </div>
+      <form id="asset-form">
+        <div class="modal-body">
+          <input type="hidden" id="ast-id" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="ast-code">Asset Code</label>
+              <input type="text" id="ast-code" placeholder="Auto-generated if blank" />
+            </div>
+            <div class="form-group">
+              <label for="ast-name">Asset Name <span class="required-mark">*</span></label>
+              <input type="text" id="ast-name" required />
+            </div>
+            <div class="form-group">
+              <label for="ast-category">Asset Category <span class="required-mark">*</span></label>
+              <select id="ast-category" required></select>
+            </div>
+            <div class="form-group">
+              <label for="ast-facility">Facility Location <span class="required-mark">*</span></label>
+              <select id="ast-facility" required></select>
+            </div>
+            <div class="form-group">
+              <label for="ast-brand">Brand / Model</label>
+              <input type="text" id="ast-brand" />
+            </div>
+            <div class="form-group">
+              <label for="ast-serial">Serial Number</label>
+              <input type="text" id="ast-serial" />
+            </div>
+            <div class="form-group">
+              <label for="ast-purchase-date">Purchase Date</label>
+              <input type="date" id="ast-purchase-date" />
+            </div>
+            <div class="form-group">
+              <label for="ast-warranty">Warranty Expiry</label>
+              <input type="date" id="ast-warranty" />
+            </div>
+            <div class="form-group">
+              <label for="ast-cost">Purchase Cost</label>
+              <input type="number" id="ast-cost" step="0.01" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="ast-condition">Condition</label>
+              <select id="ast-condition">
+                <option value="Excellent">Excellent</option>
+                <option value="Good" selected>Good</option>
+                <option value="Fair">Fair</option>
+                <option value="Poor">Poor</option>
+                <option value="Damaged">Damaged</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ast-status">Status</label>
+              <select id="ast-status">
+                <option value="Active" selected>Active</option>
+                <option value="Under Maintenance">Under Maintenance</option>
+                <option value="Inactive">Inactive</option>
+                <option value="Retired">Retired</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="ast-description">Description</label>
+              <textarea id="ast-description"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-asset>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Asset</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Asset Detail Modal -->
+  <div class="modal-backdrop" id="asset-detail-modal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 id="ast-detail-title">Asset Details</h3>
+        <button type="button" class="btn-ghost btn-sm" data-close-ast-detail>&times;</button>
+      </div>
+      <div class="modal-body" id="ast-detail-body"></div>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/admin/assets.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Maintenix</title>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/auth.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-brand-panel">
+      <div class="auth-brand-header">
+        <div class="brand-mark" style="width:38px;height:38px;border-radius:8px;background:#2563eb;color:#fff;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;">M</div>
+        <div>
+          <div style="font-size:19px;font-weight:700;color:#fff;">Maintenix</div>
+          <div style="font-size:12px;color:#94a3b8;">Smart Infrastructure. Simplified Maintenance.</div>
+        </div>
+      </div>
+
+      <div class="auth-hero">
+        <h1>Centralized Facility, Asset &amp; Maintenance Operations</h1>
+        <p>
+          Replace scattered phone calls, paper logs, and chat threads with structured request workflows,
+          asset lifecycle tracking, preventive scheduling, and auditable repair records.
+        </p>
+        <ul class="auth-feature-list">
+          <li><span class="auth-feature-dot"></span>Role-based portals for Administrators, Employees/Students, and Maintenance Staff</li>
+          <li><span class="auth-feature-dot"></span>End-to-end ticket workflow from complaint submission to verified closure</li>
+          <li><span class="auth-feature-dot"></span>Equipment registry, preventive maintenance schedules, and CSV reporting</li>
+        </ul>
+      </div>
+
+      <div class="auth-footer-note">
+        Maintenix Enterprise Operations Platform &bull; MySQL-Backed Workflow Engine
+      </div>
+    </aside>
+
+    <main class="auth-form-panel">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h2>Sign in to Maintenix</h2>
+          <p>Enter your organization credentials to access your dashboard.</p>
+        </div>
+
+        <div id="login-error" class="alert alert-error" style="display:none;margin-bottom:14px;"></div>
+
+        <form id="login-form" class="auth-form">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="name@organization.edu" required autocomplete="username" />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password" />
+          </div>
+
+          <button type="submit" id="login-submit" class="btn btn-primary" style="width:100%;height:40px;margin-top:4px;">
+            Sign In
+          </button>
+        </form>
+
+        <div class="demo-accounts">
+          <div class="demo-accounts-title">Seeded Sample Accounts (Quick Fill)</div>
+          <div class="demo-btn-row">
+            <button type="button" class="demo-fill-btn" data-email="admin@maintenix.local" data-password="Admin@123">Admin</button>
+            <button type="button" class="demo-fill-btn" data-email="ananya.sharma@maintenix.local" data-password="User@123">Employee</button>
+            <button type="button" class="demo-fill-btn" data-email="vikram.patel@maintenix.local" data-password="Staff@123">Staff</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/login.js"></script>
+</body>
+</html>

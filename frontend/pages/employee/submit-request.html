@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submit Request — Maintenix</title>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Submit Maintenance Request</h1>
+            <p class="page-subtitle">Report a facility, infrastructure, or equipment issue to the maintenance team.</p>
+          </div>
+        </div>
+
+        <div class="card" style="max-width:820px;">
+          <div class="card-header">
+            <h2 class="card-title">Complaint Details</h2>
+          </div>
+          <div class="card-body">
+            <div id="submit-alert" style="display:none;margin-bottom:14px;"></div>
+            <form id="submit-request-form" class="form-grid">
+              <div class="form-group full">
+                <label for="req-title">Request Title <span class="required-mark">*</span></label>
+                <input type="text" id="req-title" placeholder="e.g., Projector HDMI port not working in Room B-102" required minlength="4" maxlength="180" />
+              </div>
+
+              <div class="form-group">
+                <label for="req-category">Maintenance Category <span class="required-mark">*</span></label>
+                <select id="req-category" required>
+                  <option value="">Select category...</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="req-priority">Priority Level <span class="required-mark">*</span></label>
+                <select id="req-priority" required>
+                  <option value="Low">Low</option>
+                  <option value="Medium" selected>Medium</option>
+                  <option value="High">High</option>
+                  <option value="Critical">Critical</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="req-facility">Facility / Location <span class="required-mark">*</span></label>
+                <select id="req-facility" required>
+                  <option value="">Select facility...</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="req-asset">Related Asset (Optional)</label>
+                <select id="req-asset">
+                  <option value="">None / General facility issue</option>
+                </select>
+                <span class="form-hint">Assets automatically filter when you select a facility.</span>
+              </div>
+
+              <div class="form-group full">
+                <label for="req-description">Problem Description <span class="required-mark">*</span></label>
+                <textarea id="req-description" rows="4" placeholder="Describe what happened, exact location inside the room, and any error symptoms..." required minlength="10"></textarea>
+              </div>
+
+              <div class="form-group full">
+                <label for="req-attachment">Supporting Photograph (Optional)</label>
+                <input type="file" id="req-attachment" accept=".jpg,.jpeg,.png,.webp" />
+                <span class="form-hint">Accepted formats: JPG, JPEG, PNG, WEBP (max 5 MB).</span>
+              </div>
+
+              <div class="form-group full" style="flex-direction:row;justify-content:flex-end;gap:10px;margin-top:6px;">
+                <a href="/pages/employee/requests.html" class="btn btn-secondary">Cancel</a>
+                <button type="submit" id="submit-btn" class="btn btn-primary">Submit Request</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/employee/submit-request.js"></script>
+</body>
+</html>

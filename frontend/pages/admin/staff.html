@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff &amp; User Management — Maintenix</title>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Staff &amp; User Management</h1>
+            <p class="page-subtitle">Manage maintenance technicians, employees/students, administrators, and account status.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" id="add-user-btn" class="btn btn-primary">
+              <i data-lucide="user-plus"></i> Add User
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="toolbar">
+              <div class="toolbar-search">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="filter-search" placeholder="Search name, email, employee code..." />
+              </div>
+              <select id="filter-role">
+                <option value="">All Roles</option>
+                <option value="staff">Maintenance Staff</option>
+                <option value="employee">Employee / Student</option>
+                <option value="admin">Administrator</option>
+              </select>
+              <select id="filter-status">
+                <option value="">All Accounts</option>
+                <option value="active">Active Only</option>
+                <option value="inactive">Inactive Only</option>
+              </select>
+            </div>
+            <div class="table-wrap" id="users-table"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create/Edit User Modal -->
+  <div class="modal-backdrop" id="user-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="user-modal-title">Add User</h3>
+        <button type="button" class="btn-ghost btn-sm" data-close-user>&times;</button>
+      </div>
+      <form id="user-form">
+        <div class="modal-body">
+          <input type="hidden" id="usr-id" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="usr-role">Role <span class="required-mark">*</span></label>
+              <select id="usr-role" required>
+                <option value="staff">Maintenance Staff</option>
+                <option value="employee">Employee / Student</option>
+                <option value="admin">Administrator</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="usr-code">Employee / ID Code</label>
+              <input type="text" id="usr-code" placeholder="Auto-generated if blank" />
+            </div>
+            <div class="form-group full">
+              <label for="usr-name">Full Name <span class="required-mark">*</span></label>
+              <input type="text" id="usr-name" required />
+            </div>
+            <div class="form-group full">
+              <label for="usr-email">Email Address <span class="required-mark">*</span></label>
+              <input type="email" id="usr-email" required />
+            </div>
+            <div class="form-group full">
+              <label for="usr-password">Password <span id="usr-pw-req" class="required-mark">*</span></label>
+              <input type="password" id="usr-password" minlength="8" />
+              <span class="form-hint" id="usr-pw-hint">Min 8 chars with letters and numbers.</span>
+            </div>
+            <div class="form-group">
+              <label for="usr-phone">Phone</label>
+              <input type="text" id="usr-phone" />
+            </div>
+            <div class="form-group">
+              <label for="usr-department">Department</label>
+              <input type="text" id="usr-department" />
+            </div>
+            <div class="form-group">
+              <label for="usr-designation">Designation</label>
+              <input type="text" id="usr-designation" />
+            </div>
+            <div class="form-group">
+              <label for="usr-specialization">Specialization (Staff)</label>
+              <input type="text" id="usr-specialization" placeholder="e.g., Electrical & HVAC" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-user>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/admin/staff.js"></script>
+</body>
+</html>

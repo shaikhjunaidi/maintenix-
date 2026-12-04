@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 44" fill="none" role="img" aria-label="Maintenix Logo">
+  <rect x="2" y="4" width="36" height="36" rx="8" fill="#2563EB"/>
+  <path d="M11 29V15H15.2L20 22.8L24.8 15H29V29H25.4V20.5L21.2 27.2H18.8L14.6 20.5V29H11Z" fill="#FFFFFF"/>
+  <rect x="30" y="6" width="6" height="6" rx="1.5" fill="#93C5FD"/>
+  <text x="48" y="24" fill="currentColor" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.03em">Maintenix</text>
+  <text x="48" y="36" fill="#64748B" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="9.5" font-weight="500" letter-spacing="0.04em">FACILITY &amp; ASSET OPS</text>
+</svg>

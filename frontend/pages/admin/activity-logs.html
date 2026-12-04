@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activity Logs — Maintenix</title>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">System Activity Logs</h1>
+            <p class="page-subtitle">Audit trail of logins, user updates, assignments, and ticket transitions.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <div class="toolbar">
+              <div class="toolbar-search">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="filter-search" placeholder="Search action, user, details..." />
+              </div>
+              <select id="filter-module">
+                <option value="">All Modules</option>
+                <option value="auth">Authentication</option>
+                <option value="maintenance">Maintenance Requests</option>
+                <option value="assignments">Assignments</option>
+                <option value="facilities">Facilities</option>
+                <option value="assets">Assets</option>
+                <option value="users">Users</option>
+                <option value="preventive_maintenance">Preventive Maintenance</option>
+                <option value="organization">Organization</option>
+                <option value="settings">Settings</option>
+              </select>
+            </div>
+            <div class="table-wrap" id="logs-table"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/admin/activityLogs.js"></script>
+</body>
+</html>

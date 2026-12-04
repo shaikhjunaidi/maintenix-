@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — Maintenix</title>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">System Settings &amp; Categories</h1>
+            <p class="page-subtitle">Configure workflow rules, maintenance categories, asset categories, and your admin password.</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Workflow &amp; System Preferences</h2></div>
+            <div class="card-body">
+              <form id="settings-form" class="form-grid" style="grid-template-columns:1fr;">
+                <div class="form-group">
+                  <label for="set-auto-approve">Auto-Approve Submitted Requests</label>
+                  <select id="set-auto-approve">
+                    <option value="false">Disabled (Admin reviews Submitted requests)</option>
+                    <option value="true">Enabled (Requests start as Approved)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="set-pm-days">Preventive Reminder Window (Days)</label>
+                  <input type="number" id="set-pm-days" min="1" max="60" value="7" />
+                </div>
+                <div class="form-group">
+                  <label for="set-currency">Default Currency Code</label>
+                  <input type="text" id="set-currency" maxlength="10" value="INR" />
+                </div>
+                <div style="display:flex;justify-content:flex-end;">
+                  <button type="submit" class="btn btn-primary">Save Settings</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Change Admin Password</h2></div>
+            <div class="card-body">
+              <form id="password-form" class="form-grid" style="grid-template-columns:1fr;">
+                <div class="form-group"><label for="cur-password">Current Password</label><input type="password" id="cur-password" required /></div>
+                <div class="form-group"><label for="new-password">New Password</label><input type="password" id="new-password" required minlength="8" /></div>
+                <div class="form-group"><label for="confirm-password">Confirm New Password</label><input type="password" id="confirm-password" required minlength="8" /></div>
+                <div style="display:flex;justify-content:flex-end;">
+                  <button type="submit" class="btn btn-primary">Update Password</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div><h2 class="card-title">Maintenance Categories</h2></div>
+              <button type="button" id="add-mcat-btn" class="btn btn-secondary btn-sm">Add Category</button>
+            </div>
+            <div class="table-wrap" id="maint-cat-table"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div><h2 class="card-title">Asset Categories</h2></div>
+              <button type="button" id="add-acat-btn" class="btn btn-secondary btn-sm">Add Category</button>
+            </div>
+            <div class="table-wrap" id="asset-cat-table"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Category Modal -->
+  <div class="modal-backdrop" id="cat-modal">
+    <div class="modal-dialog" style="max-width:460px;">
+      <div class="modal-header">
+        <h3 id="cat-modal-title">Add Category</h3>
+        <button type="button" class="btn-ghost btn-sm" data-close-cat>&times;</button>
+      </div>
+      <form id="cat-form">
+        <div class="modal-body">
+          <input type="hidden" id="cat-kind" />
+          <div class="form-grid" style="grid-template-columns:1fr;">
+            <div class="form-group">
+              <label for="cat-name">Category Name <span class="required-mark">*</span></label>
+              <input type="text" id="cat-name" required />
+            </div>
+            <div class="form-group" id="cat-priority-wrap">
+              <label for="cat-priority">Default Priority</label>
+              <select id="cat-priority">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+                <option value="Critical">Critical</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cat-desc">Description</label>
+              <textarea id="cat-desc"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-cat>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/shared/profile.js"></script>
+  <script src="/assets/js/admin/settings.js"></script>
+</body>
+</html>

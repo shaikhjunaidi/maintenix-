@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Maintenix</title>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Operations Dashboard</h1>
+            <p class="page-subtitle">Real-time overview of facilities, assets, maintenance tickets, and staff workload.</p>
+          </div>
+          <div class="page-actions">
+            <a href="/pages/admin/assignments.html" class="btn btn-secondary">Assign Tasks</a>
+            <a href="/pages/admin/reports.html" class="btn btn-primary">View Reports</a>
+          </div>
+        </div>
+
+        <section class="stats-grid" id="admin-stats-grid"></section>
+
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Maintenance Request Trends</h2>
+                <p class="card-subtitle">Monthly submitted vs. completed requests (last 6 months)</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-box"><canvas id="trends-chart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Category-Wise Complaints</h2>
+                <p class="card-subtitle">Distribution across maintenance categories</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-box"><canvas id="category-chart"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2-1">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Maintenance Requests</h2>
+                <p class="card-subtitle">Latest complaints submitted across the organization</p>
+              </div>
+              <a href="/pages/admin/requests.html" class="btn btn-secondary btn-sm">View All</a>
+            </div>
+            <div class="table-wrap" id="admin-recent-requests"></div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:18px;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Preventive Maintenance Alerts</h2>
+                  <p class="card-subtitle">Overdue and upcoming within 14 days</p>
+                </div>
+                <a href="/pages/admin/preventive.html" class="btn btn-secondary btn-sm">Manage</a>
+              </div>
+              <div class="card-body" id="admin-pm-alerts"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Recent System Activity</h2>
+                </div>
+                <a href="/pages/admin/activity-logs.html" class="btn btn-secondary btn-sm">Logs</a>
+              </div>
+              <div class="card-body" id="admin-recent-activities"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/chart.umd.min.js"></script>
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/shared/requestModal.js"></script>
+  <script src="/assets/js/admin/dashboard.js"></script>
+</body>
+</html>

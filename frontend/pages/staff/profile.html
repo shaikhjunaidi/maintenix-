@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — Maintenix</title>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">My Profile &amp; Security</h1>
+            <p class="page-subtitle">Manage your technician profile, specialization, and account password.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Technician Profile</h2></div>
+            <div class="card-body">
+              <form id="profile-form" class="form-grid">
+                <div class="form-group"><label>Staff Code</label><input type="text" id="prof-code" disabled /></div>
+                <div class="form-group"><label>Role</label><input type="text" id="prof-role" disabled /></div>
+                <div class="form-group full"><label>Email Address</label><input type="email" id="prof-email" disabled /></div>
+                <div class="form-group full"><label for="prof-name">Full Name</label><input type="text" id="prof-name" required /></div>
+                <div class="form-group"><label for="prof-phone">Phone</label><input type="text" id="prof-phone" /></div>
+                <div class="form-group"><label for="prof-department">Department</label><input type="text" id="prof-department" /></div>
+                <div class="form-group"><label for="prof-designation">Designation</label><input type="text" id="prof-designation" /></div>
+                <div class="form-group"><label for="prof-specialization">Specialization</label><input type="text" id="prof-specialization" /></div>
+                <div class="form-group full" style="align-items:flex-end;">
+                  <button type="submit" class="btn btn-primary">Save Profile</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Change Password</h2></div>
+            <div class="card-body">
+              <form id="password-form" class="form-grid">
+                <div class="form-group full">
+                  <label for="cur-password">Current Password</label>
+                  <input type="password" id="cur-password" required />
+                </div>
+                <div class="form-group full">
+                  <label for="new-password">New Password</label>
+                  <input type="password" id="new-password" required minlength="8" />
+                </div>
+                <div class="form-group full">
+                  <label for="confirm-password">Confirm New Password</label>
+                  <input type="password" id="confirm-password" required minlength="8" />
+                </div>
+                <div class="form-group full" style="align-items:flex-end;">
+                  <button type="submit" class="btn btn-primary">Update Password</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/shared/profile.js"></script>
+  <script src="/assets/js/shared/profilePage.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports &amp; Analytics — Maintenix</title>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <link rel="stylesheet" href="/assets/css/layout.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-wrapper">
+      <header class="topbar" id="app-topbar"></header>
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Reports &amp; Analytics</h1>
+            <p class="page-subtitle">Analyze maintenance performance, asset reliability, staff output, and preventive compliance.</p>
+          </div>
+          <div class="page-actions no-print">
+            <button type="button" id="export-csv-btn" class="btn btn-secondary">
+              <i data-lucide="download"></i> Export CSV
+            </button>
+            <button type="button" id="print-report-btn" class="btn btn-primary">
+              <i data-lucide="printer"></i> Print Report
+            </button>
+          </div>
+        </div>
+
+        <div class="card no-print" style="margin-bottom:18px;">
+          <div class="card-body">
+            <div class="toolbar" style="margin-bottom:0;">
+              <select id="report-type" style="font-weight:600;">
+                <option value="maintenance">Maintenance Requests Report</option>
+                <option value="assets">Facility &amp; Asset Maintenance</option>
+                <option value="staff">Staff Performance Report</option>
+                <option value="preventive">Preventive Maintenance History</option>
+              </select>
+              <div class="toolbar-search" id="rep-search-wrap">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="filter-search" placeholder="Search request #, title, facility..." />
+              </div>
+              <select id="filter-status">
+                <option value="">All Statuses</option>
+                <option value="Submitted">Submitted</option>
+                <option value="Approved">Approved</option>
+                <option value="Assigned">Assigned</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Closed">Closed</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+              <select id="filter-category"><option value="">All Categories</option></select>
+              <input type="date" id="filter-start" title="Start Date" />
+              <input type="date" id="filter-end" title="End Date" />
+            </div>
+          </div>
+        </div>
+
+        <section class="stats-grid" id="report-summary-cards"></section>
+
+        <div class="grid-2" id="report-charts-row" style="margin-bottom:18px;">
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Requests by Priority</h2></div>
+            <div class="card-body"><div class="chart-box"><canvas id="rep-priority-chart"></canvas></div></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Monthly Maintenance Activity</h2></div>
+            <div class="card-body"><div class="chart-box"><canvas id="rep-monthly-chart"></canvas></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="report-table-title">Report Records</h2>
+          </div>
+          <div class="table-wrap" id="report-table-wrap"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/assets/vendor/chart.umd.min.js"></script>
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/utils.js"></script>
+  <script src="/assets/js/layout.js"></script>
+  <script src="/assets/js/admin/reports.js"></script>
+</body>
+</html>
